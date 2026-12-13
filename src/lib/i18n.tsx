@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 export type Lang = "en" | "kn";
 
 const LANG_KEY = "retire-countdown:lang";
@@ -40,8 +38,6 @@ export function formatNumber(lang: Lang, n: number): string {
   return n.toLocaleString(LOCALE[lang]);
 }
 
-const strong = (n: string) => <strong>{n}</strong>;
-
 type Strings = {
   switchLabel: string;
   birth: {
@@ -66,10 +62,9 @@ type Strings = {
     weeks: (n: number) => string;
     months: (n: number) => string;
     andDays: (n: number) => string;
-    dotsNote: (extra: number) => string;
-    stamp: string;
-    mondaysLine: (mondays: string, weekends: string) => ReactNode;
-    closer: string;
+    padLabel: string;
+    tear: string;
+    thinner: string;
     change: string;
     retiredTitle: string;
     retiredBody: string;
@@ -101,17 +96,9 @@ const en: Strings = {
     weeks: (n) => (n === 1 ? "week" : "weeks"),
     months: (n) => (n === 1 ? "month" : "months"),
     andDays: (n) => `and ${n} ${n === 1 ? "day" : "days"}`,
-    dotsNote: (extra) =>
-      extra > 0
-        ? `Each dot is one week. The half dot is the last ${extra} ${extra === 1 ? "day" : "days"}.`
-        : "Each dot is one week.",
-    stamp: "Retirement day",
-    mondaysLine: (m, w) => (
-      <>
-        Only {strong(m)} Mondays and {strong(w)} weekends to go.
-      </>
-    ),
-    closer: "One day closer.",
+    padLabel: "Sheets left",
+    tear: "Tear one off each day",
+    thinner: "The pad gets thinner every day",
     change: "Change my details",
     retiredTitle: "Congratulations!",
     retiredBody: "You have reached retirement. Enjoy every day.",
@@ -145,17 +132,9 @@ const kn: Strings = {
     weeks: () => "ವಾರ",
     months: () => "ತಿಂಗಳು",
     andDays: (n) => `ಮತ್ತು ${n} ದಿನ`,
-    dotsNote: (extra) =>
-      extra > 0
-        ? `ಪ್ರತಿ ಚುಕ್ಕೆ ಒಂದು ವಾರ. ಅರ್ಧ ಚುಕ್ಕೆ ಕೊನೆಯ ${extra} ದಿನ.`
-        : "ಪ್ರತಿ ಚುಕ್ಕೆ ಒಂದು ವಾರ.",
-    stamp: "ನಿವೃತ್ತಿ ದಿನ",
-    mondaysLine: (m, w) => (
-      <>
-        ಇನ್ನು ಕೇವಲ {strong(m)} ಸೋಮವಾರ ಮತ್ತು {strong(w)} ವಾರಾಂತ್ಯಗಳು ಬಾಕಿ.
-      </>
-    ),
-    closer: "ಒಂದು ದಿನ ಹತ್ತಿರ.",
+    padLabel: "ಉಳಿದ ಹಾಳೆಗಳು",
+    tear: "ದಿನಕ್ಕೊಂದು ಹಾಳೆ ಹರಿಯಿರಿ",
+    thinner: "ಪ್ರತಿ ದಿನ ಕಟ್ಟು ತೆಳುವಾಗುತ್ತದೆ",
     change: "ನನ್ನ ವಿವರ ಬದಲಿಸಿ",
     retiredTitle: "ಅಭಿನಂದನೆಗಳು!",
     retiredBody: "ನೀವು ನಿವೃತ್ತಿಯನ್ನು ತಲುಪಿದ್ದೀರಿ. ಪ್ರತಿ ದಿನವನ್ನು ಆನಂದಿಸಿ.",

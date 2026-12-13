@@ -6,7 +6,6 @@
   --muted: #4a564e;
   --green: #2f5d50;
   --terracotta: #c4572f;
-  --stamp: #a8431f;
   --dash: #cdb98f;
   --edge: #d9c7a3;
   --serif: "Fraunces Variable", "Noto Serif Kannada", Georgia, serif;
@@ -120,7 +119,7 @@ h1 {
   line-height: 1.1;
 }
 html[lang="kn"] h1 { font-size: 1.9rem; line-height: 1.25; }
-html[lang="kn"] .band, html[lang="kn"] .stamp-label { letter-spacing: 0; }
+html[lang="kn"] .band { letter-spacing: 0; }
 
 /* Birth screen */
 .fields { display: grid; grid-template-columns: 1fr 2fr; gap: 16px 12px; }
@@ -219,32 +218,74 @@ select:focus-visible, button:focus-visible {
 }
 
 /* Countdown screen */
-.cal-body.count { padding: 8px 22px 16px; display: flex; flex-direction: column; gap: 12px; }
+.cal-body.count { padding: 22px 22px 14px; display: flex; flex-direction: column; gap: 12px; }
 
-.hero {
-  margin: 0;
+/* Nested tear-off pad */
+.pad { position: relative; width: 80%; margin: 14px auto 12px; }
+.pad-under {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+}
+.pad-under-1 { transform: translateY(4px); }
+.pad-under-2 { transform: translateY(8px); }
+.pad-under-3 { transform: translateY(12px); }
+.pad-top {
+  position: relative;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.pad-ring {
+  position: absolute;
+  top: 5px;
+  z-index: 1;
+  width: 10px;
+  height: 20px;
+  margin-left: -5px;
+  border-radius: 5px;
+  background: var(--ink);
+}
+.pad-ring-l { left: 24%; }
+.pad-ring-r { left: 76%; }
+.pad-band {
+  background: var(--green);
+  color: #fbf6ec;
+  padding: 26px 12px 8px;
   text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html[lang="kn"] .pad-band { letter-spacing: 0; font-size: 0.95rem; }
+.pad-body { padding: 10px 12px 22px; text-align: center; }
+.pad-num {
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 2px dotted var(--dash);
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 5.25rem;
-  line-height: 1;
+  font-size: clamp(2.7rem, 15vw, 3.6rem);
+  line-height: 1.1;
   color: var(--terracotta);
 }
-
-/* Ticket perforation: dashed line with a notch on each side */
-.perf { position: relative; border-top: 2px dashed var(--dash); margin: 2px -22px 0; }
-.perf::before, .perf::after {
-  content: "";
+.pad-tear { margin: 8px 0 0; font-size: 1.06rem; font-weight: 700; }
+.pad-curl {
   position: absolute;
-  top: -14px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--ground);
-  border: 2px solid var(--ink);
+  right: 0;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(135deg, var(--edge) 50%, var(--ground) 50%);
+  border-top-left-radius: 8px;
 }
-.perf::before { left: -14px; clip-path: inset(0 0 0 50%); }
-.perf::after { right: -14px; clip-path: inset(0 50% 0 0); }
+.pad-note { margin: 10px 0 0; text-align: center; font-size: 0.94rem; color: var(--muted); }
+
+.perf-line { border-top: 2px dashed var(--dash); margin-top: 2px; }
 
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
 .stat { display: flex; flex-direction: column; padding: 2px 6px; }
@@ -252,30 +293,6 @@ select:focus-visible, button:focus-visible {
 .stat-num { font-family: var(--serif); font-size: 2.6rem; font-weight: 700; line-height: 1.1; color: var(--green); }
 .stat-unit { font-size: 1.06rem; font-weight: 700; color: var(--muted); }
 .stat-extra { font-size: 0.94rem; font-weight: 500; color: var(--muted); }
-
-.dots-wrap { display: flex; flex-direction: column; gap: 8px; padding: 12px 0 2px; border-top: 2px dashed var(--dash); }
-.dots { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2.5px; }
-.dot { aspect-ratio: 1; border-radius: 50%; background: var(--green); }
-.dot.half { background: linear-gradient(90deg, var(--green) 50%, #e2d2aa 50%); }
-.dots-note { margin: 0; text-align: center; font-size: 0.88rem; color: var(--muted); }
-
-.stamp {
-  align-self: center;
-  transform: rotate(-2deg);
-  border: 3px solid var(--stamp);
-  border-radius: 8px;
-  padding: 6px 12px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-}
-.stamp-label { font-size: 0.88rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stamp); }
-.stamp-date { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; line-height: 1.2; }
-
-.cheer { text-align: center; display: flex; flex-direction: column; gap: 2px; }
-.cheer p { margin: 0; font-size: 1.12rem; }
-.cheer strong { color: var(--green); }
-.cheer .closer { font-size: 1.06rem; font-style: italic; color: var(--muted); }
 
 .retired { display: flex; flex-direction: column; gap: 12px; padding: 18px 2px 8px; text-align: center; }
 .retired-note { margin: 0; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; line-height: 1.25; }

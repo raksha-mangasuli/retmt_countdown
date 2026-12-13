@@ -40,9 +40,24 @@ export function CountdownScreen({ lang, profile, onEdit }: Props) {
 
   return (
     <CalendarCard label={t.eyebrow} bodyClass="count">
-      <p className="hero" aria-label={t.daysAria(fmt(s.days))}>{fmt(s.days)}</p>
+      <div className="pad" role="group" aria-label={t.daysAria(fmt(s.days))}>
+        <span className="pad-under pad-under-3" aria-hidden="true" />
+        <span className="pad-under pad-under-2" aria-hidden="true" />
+        <span className="pad-under pad-under-1" aria-hidden="true" />
+        <div className="pad-top">
+          <span className="pad-ring pad-ring-l" aria-hidden="true" />
+          <span className="pad-ring pad-ring-r" aria-hidden="true" />
+          <div className="pad-band" aria-hidden="true">{t.padLabel}</div>
+          <div className="pad-body" aria-hidden="true">
+            <p className="pad-num">{fmt(s.days)}</p>
+            <p className="pad-tear">{t.tear}</p>
+          </div>
+          <span className="pad-curl" aria-hidden="true" />
+        </div>
+      </div>
+      <p className="pad-note">{t.thinner}</p>
 
-      <div className="perf" aria-hidden="true" />
+      <div className="perf-line" aria-hidden="true" />
 
       <div className="stats">
         <div className="stat">
@@ -55,26 +70,6 @@ export function CountdownScreen({ lang, profile, onEdit }: Props) {
           <span className="stat-unit">{t.months(s.months)}</span>
           {s.monthsExtraDays > 0 && <span className="stat-extra">{t.andDays(s.monthsExtraDays)}</span>}
         </div>
-      </div>
-
-      <div className="dots-wrap">
-        <div className="dots" aria-hidden="true">
-          {Array.from({ length: s.weeks }, (_, i) => (
-            <span key={i} className="dot" />
-          ))}
-          {s.weeksExtraDays > 0 && <span className="dot half" />}
-        </div>
-        <p className="dots-note">{t.dotsNote(s.weeksExtraDays)}</p>
-      </div>
-
-      <div className="stamp">
-        <span className="stamp-label">{t.stamp}</span>
-        <span className="stamp-date">{dateText}</span>
-      </div>
-
-      <div className="cheer">
-        <p>{t.mondaysLine(fmt(s.mondays), fmt(s.weekends))}</p>
-        <p className="closer">{t.closer}</p>
       </div>
 
       <button className="link" onClick={onEdit}>{t.change}</button>
